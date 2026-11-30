@@ -27,22 +27,22 @@ export function Navbar({ userEmail }: NavbarProps) {
       <div className="flex min-h-16 flex-wrap items-center justify-between gap-x-3 gap-y-2 px-3 py-2 sm:px-6 lg:px-8">
         {/* Brand */}
         <div className="flex items-center gap-8">
-          <Link href="/" className="flex shrink-0 items-center gap-2">
+          <Link href="/" className="group flex items-center gap-2.5">
             <Image
-              src="/Logo.png"
-              alt=""
-              width={40}
-              height={40}
-              className="h-10 w-10 shrink-0 object-contain"
+              src="/logo.png"
+              alt="LOCKIN logo"
+              width={36}
+              height={36}
+              priority
+              className="h-9 w-9 rounded-xl object-cover shadow-sm transition-transform group-hover:scale-105"
             />
-            <div className="relative h-10 w-24 overflow-hidden sm:w-36">
-              <Image
-                src="/CompanyName.png"
-                alt="LOCKIN"
-                fill
-                sizes="(min-width: 640px) 144px, 96px"
-                className="object-cover"
-              />
+            <div className="flex flex-col">
+              <span className="font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 text-base leading-tight">
+                LOCKIN
+              </span>
+              <span className="text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
+                FOCUS & PRIVACY
+              </span>
             </div>
           </Link>
 
