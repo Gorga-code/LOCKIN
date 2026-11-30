@@ -6,6 +6,7 @@
     <title>LOCKIN Desktop</title>
     <link rel="stylesheet" href="./style.css" />
     <link rel="stylesheet" href="./widget-shell.css" />
+    <link rel="stylesheet" href="./session-theme.css" />
     <script type="module" src="./widget.js"></script>
   </head>
   <body>
@@ -17,28 +18,47 @@
 
       <span class="dock-target" aria-hidden="true"></span>
       <div class="surface">
-        <div id="drag-handle" class="handle" tabindex="0" aria-label="Drag LOCKIN around">
-          <div class="blob" aria-hidden="true">
-            <span class="eye eye-left"></span>
-            <span class="eye eye-right"></span>
-          </div>
-          <div class="focus-text">
-            <div class="focus-heading">
-              <strong>Focus mode</strong>
-              <span id="focus-time" class="focus-time" hidden></span>
+        <header class="focus-header">
+          <div id="drag-handle" class="handle" tabindex="0" aria-label="Drag LOCKIN around">
+            <div class="blob" aria-hidden="true"><img src="./focus-logo.png" alt="" draggable="false" /></div>
+            <div class="focus-text">
+              <div class="focus-heading">
+                <strong>Focus mode</strong>
+                <span id="focus-time" class="focus-time">00:00</span>
+              </div>
+              <p id="focus-message" role="status" aria-atomic="true" hidden></p>
             </div>
-            <p id="focus-message" role="status" aria-atomic="true">Camera off</p>
-            <p id="focus-metrics" class="focus-metrics" hidden>
-              <span></span><span></span><span></span>
-            </p>
           </div>
-        </div>
+          <div class="controls" aria-label="Focus session controls">
+            <button id="focus-rule-add" class="focus-button" type="button" aria-controls="focus-rule-editor" aria-expanded="false">+ Add</button>
+            <button id="focus-start" class="focus-button" type="button">Start</button>
+            <button id="focus-stop" class="focus-button" type="button" hidden>Finish</button>
+            <button id="focus-link" class="focus-button" type="button" hidden>Link &amp; start</button>
+            <button id="close" class="close" type="button" aria-label="Close LOCKIN Desktop">&times;</button>
+          </div>
+        </header>
 
-        <div class="controls" aria-label="Focus session controls">
-          <button id="focus-start" class="focus-button" type="button">Start</button>
-          <button id="focus-stop" class="focus-button" type="button" hidden>Stop</button>
-          <button id="close" class="close" type="button" aria-label="Close LOCKIN Desktop">&times;</button>
-        </div>
+        <form id="focus-rule-editor" class="focus-rule-editor" hidden>
+          <div class="rule-fields">
+            <fieldset class="rule-type">
+              <legend>Type</legend>
+              <div class="rule-segment">
+                <label><input type="radio" name="focus-rule-type" value="site" checked /><span>Website</span></label>
+                <label><input type="radio" name="focus-rule-type" value="app" /><span>App</span></label>
+              </div>
+            </fieldset>
+            <label class="rule-value">Website or app
+              <input id="focus-rule-value" type="text" maxlength="180" placeholder="youtube.com" required />
+              <datalist id="focus-running-apps"></datalist>
+            </label>
+            <button class="focus-button rule-save" type="submit">Save</button>
+            <button class="close" id="focus-rule-dismiss" type="button" aria-label="Close distraction editor">&times;</button>
+          </div>
+          <p id="focus-rule-status" role="status">Active for this session</p>
+          <button id="focus-site-quick-add" class="rule-quick-add" type="button" hidden></button>
+          <p id="focus-detected-site" hidden></p>
+          <ul id="focus-rules" aria-label="Active distraction rules"></ul>
+        </form>
       </div>
 
       <video id="focus-camera" class="camera" muted playsinline aria-hidden="true" tabindex="-1"></video>

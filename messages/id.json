@@ -69,7 +69,7 @@
     "noAccount": "Belum punya akun?",
     "haveAccount": "Sudah punya akun?",
     "registrationSuccess": "Pendaftaran berhasil. Silakan masuk untuk melanjutkan.",
-    "checkEmail": "Akun dibuat. Jika konfirmasi email aktif, cek kotak masukmu untuk menyelesaikan pendaftaran.",
+    "checkEmail": "Cek email dan konfirmasi alamatmu untuk menyelesaikan pendaftaran.",
     "errors": {
       "invalidCredentials": "Email atau kata sandi salah.",
       "weakPassword": "Kata sandi minimal 8 karakter.",
@@ -82,7 +82,12 @@
     "title": "Beranda",
     "greeting": "Halo! Siap mulai sesi?",
     "startCta": "Mulai sesi baru",
-    "historyCta": "Lihat riwayat"
+    "historyCta": "Lihat riwayat",
+    "heroFirstLine": "Siap buat",
+    "heroSecondLine": "Lock In?",
+    "scrollHint": "Gulir untuk lanjut",
+    "startButton": "Mulai sesi",
+    "historyButton": "Buka riwayat"
   },
   "session": {
     "title": "Mulai sesi baru",
@@ -132,7 +137,6 @@
       "partial": "{locked} tab dikunci dan {skipped} tab dilewati. Muat ulang daftar untuk memeriksa tab.",
       "lockError": "Status penguncian tab belum bisa dipastikan. Muat ulang daftar tab untuk mencoba lagi."
     },
-
     "modes": {
       "title": "Mau belajar dengan cara apa?",
       "solo": "Mulai sesi solo",
@@ -227,6 +231,8 @@
     "genericBody": "Ada yang tidak beres. Silakan coba lagi."
   },
   "history": {
+    "storageUnavailable": "Riwayat akun memerlukan koneksi Supabase. Ringkasan sesi desktop terakhir ada di beranda.",
+    "backToDashboard": "Kembali ke beranda",
     "title": "Riwayat",
     "subtitle": "Sesi-sesi yang sudah selesai. Hanya kamu yang bisa melihatnya.",
     "empty": "Belum ada sesi. Selesaikan satu sesi dan sesi itu akan muncul di sini.",
@@ -259,5 +265,54 @@
       "notePlaceholder": "Bagaimana sesi ini? Apa yang ingin kamu ubah lain kali?",
       "saveNote": "Simpan catatan"
     }
+  },
+  "site": {
+    "about": "Tentang kami",
+    "start": "Mulai",
+    "whereTo": "Mau ke mana?",
+    "newSession": "Sesi baru",
+    "settings": "Pengaturan",
+    "home": "Beranda",
+    "signIn": "Masuk",
+    "team": "Tim",
+    "teams": "Tim",
+    "backToTop": "Kembali ke atas",
+    "language": "Bahasa",
+    "meetTeam": "Kenali tim kami",
+    "member": "Anggota tim {number}",
+    "rolePending": "Peran belum diisi",
+    "experiencePending": "Pengalaman belum diisi"
+  },
+  "desktopFocus": {
+    "historyHeading": "Sesi desktop",
+    "historyEmpty": "Selesaikan sesi desktop untuk melihatnya di sini.",
+    "historyStorage": "Browser tidak dapat menyimpan riwayat ini. Biarkan halaman ini terbuka untuk melihat ringkasan.",
+    "historyInvalid": "Ringkasan sesi desktop ini tidak dapat dibaca.",
+    "historyPrevious": "Sesi desktop sebelumnya",
+    "download": "Unduh untuk Windows",
+    "launch": "Jika widget tidak terbuka, instal LOCKIN Desktop lalu coba lagi.",
+    "linked": "Browser ini telah terhubung ke LOCKIN Desktop.",
+    "recap": "Sesi desktop terakhir",
+    "away": "Waktu meninggalkan kamera",
+    "eyes": "Mata tertutup",
+    "phone": "Deteksi ponsel",
+    "unavailable": "Tidak tersedia",
+    "activity": "Waktu penggunaan aktif",
+    "other": "Lainnya",
+    "overview": "Statistik keseluruhan",
+    "timeFocused": "Waktu fokus tanpa distraksi",
+    "timeFocusedHint": "Di luar waktu menjauh, mata tertutup, dan ponsel terdeteksi",
+    "timeTotal": "Total waktu lock-in",
+    "timeTotalHint": "Termasuk waktu dengan distraksi",
+    "topApps": "3 aplikasi dan situs teratas",
+    "noUsage": "Durasi penggunaan akan muncul setelah sesi desktop.",
+    "phoneVisible": "Terlihat selama {time}",
+    "cloudUnavailable": "Riwayat akun gagal dimuat.",
+    "differentAccount": "Masuk dengan akun yang memulai sesi ini untuk menyinkronkannya.",
+    "syncPending": "Sesi menunggu sinkronisasi. Coba lagi untuk menyimpannya ke akunmu.",
+    "retrySync": "Coba sinkronkan lagi",
+    "saveUnlinked": "Simpan sesi desktop ini ke akun saya",
+    "legacyTiming": "Sesi lokal lama tidak memiliki rincian waktu untuk statistik.",
+    "recentOnly": "Menampilkan {count} sesi terbaru. Statistik mencakup semua sesi desktop yang tersimpan."
   }
 }

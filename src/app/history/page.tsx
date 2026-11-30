@@ -1,6 +1,9 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { DesktopSessionHistory } from "@/components/DesktopSessionHistory";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
+import { publicEnv } from "@/lib/env";
 import { formatDuration } from "@/lib/sessions/format";
 
 type HistoryRow = {
@@ -14,8 +17,20 @@ type HistoryRow = {
 
 export default async function HistoryPage() {
   const t = await getTranslations("history");
+  if (!publicEnv.supabaseUrl || !publicEnv.supabaseAnonKey) {
+    return (
+      <main className="flex-1 px-4 py-8 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-4xl">
+          <h1 className="mb-6 text-2xl font-extrabold tracking-tight">{t("title")}</h1>
+          <DesktopSessionHistory />
+        </div>
+      </main>
+    );
+  }
   const format = await getFormatter();
   const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/login?next=%2Fhistory");
 
   const { data, error } = await supabase
     .from("sessions")
@@ -37,6 +52,8 @@ export default async function HistoryPage() {
           </h1>
           <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{t("subtitle")}</p>
         </div>
+
+        <DesktopSessionHistory key={user.id} accountId={user.id} />
 
         {sessions.length === 0 ? (
           <div className="rounded-2xl border border-zinc-200/80 bg-white p-8 text-center shadow-xs dark:border-zinc-800/80 dark:bg-zinc-900">

@@ -228,3 +228,7 @@ self.onmessage = async ({ data }) => {
 };
 `;
 }
+
+const fonts = new URL("../node_modules/geist/", import.meta.url);
+await copyFile(new URL("dist/fonts/geist-sans/Geist-Variable.woff2", fonts), new URL("../ui/geist.woff2", import.meta.url));
+await copyFile(new URL("LICENSE.txt", fonts), new URL("../ui/geist-LICENSE.txt", import.meta.url));

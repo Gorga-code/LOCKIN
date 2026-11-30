@@ -7,9 +7,11 @@
     "prestart": "npm run vision:prepare",
     "start": "tauri dev --no-dev-server",
     "prebuild": "npm run vision:prepare",
-    "build": "tauri build --no-bundle"
+    "build": "tauri build --no-bundle",
+    "installer:windows": "npm run vision:prepare && tauri build --bundles nsis"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "^2.12.6"
+    "@tauri-apps/cli": "^2.12.6",
+    "geist": "^1.4.2"
   }
 }

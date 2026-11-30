@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { createClient } from "@/lib/supabase/server";
 import { publicEnv } from "@/lib/env";
 import "./globals.css";
+import "./lockin-site.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -45,13 +46,14 @@ export default async function RootLayout({
 
   return (
     <html
+      data-scroll-behavior="smooth"
       lang={locale}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 font-sans selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300">
+      <body id="lockin-top" className="lockin-site min-h-full flex flex-col bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 font-sans selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Navbar userEmail={userEmail} />
-          <div className="flex-1 flex flex-col">{children}</div>
+          <div className="lockin-page flex-1 flex flex-col">{children}</div>
           <Footer />
         </NextIntlClientProvider>
       </body>

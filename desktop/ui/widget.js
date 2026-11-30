@@ -9,6 +9,8 @@ import { FACE_GRACE_MS, FRAME_INTERVAL_MS } from "./vision/types.js";
 
 import { connectWidgetShell } from "./widget-shell.js";
 
+import { connectRuleEditor, createActivity, encodeRecap, newDesktopSessionId } from "./session-rules.js";
+
 const { invoke } = window.__TAURI__.core;
 const root = document.documentElement;
 const widget = document.getElementById("widget");
@@ -18,8 +20,6 @@ const startButton = document.getElementById("focus-start");
 const stopButton = document.getElementById("focus-stop");
 const message = document.getElementById("focus-message");
 const clock = document.getElementById("focus-time");
-const metrics = document.getElementById("focus-metrics");
-const [awayMetric, phoneMetric, eyeMetric] = metrics.children;
 
 const RECORD_KEY = "lockin.desktop.lastFocus.v1";
 const DOCK_SIDES = new Set(["left", "right", "top", "bottom"]);
@@ -27,6 +27,11 @@ const MODEL_TIMEOUT_MS = 30_000;
 const FRAME_TIMEOUT_MS = 12_000;
 let watchId = 0;
 let session = null;
+let finishedSummary = null;
+const ruleEditor = connectRuleEditor({ invoke, shape, root, onChange: () => {
+  if (session?.startedAt != null) renderDetection(session);
+} });
+const { rules } = ruleEditor;
 
 function watchDock() {
   const id = ++watchId;
@@ -68,17 +73,15 @@ function render({ text, active = false, angry = false, summary = null }) {
   shape.warn(angry ? text : "");
   startButton.hidden = active;
   stopButton.hidden = !active;
-  if (message.textContent !== text) message.textContent = text;
+  const quiet = text === "Stay focused" || text === "Camera off"
+    || text === "Session complete" || text === "Last session";
+  const notice = !angry && quiet ? "" : text;
+  message.hidden = !notice;
+  if (message.textContent !== notice) message.textContent = notice;
 
-  clock.hidden = !summary;
-  metrics.hidden = !summary;
-  if (summary) {
-    clock.textContent = formatDuration(summary.elapsedMs);
-    const phoneCount = summary.phoneSampled ? summary.phoneAlerts : "—";
-    awayMetric.textContent = `Away ${formatDuration(summary.awayMs)}`;
-    phoneMetric.textContent = `Phone ${phoneCount}`;
-    eyeMetric.textContent = `Eyes ${summary.eyeAlerts}`;
-  }
+  const time = formatDuration(summary?.elapsedMs ?? 0);
+  if (clock.textContent !== time) clock.textContent = time;
+  if (!active) ruleEditor.setDetectedSite("");
 }
 
 function sessionSummary(run, now = performance.now()) {
@@ -89,6 +92,12 @@ function sessionSummary(run, now = performance.now()) {
     phoneAlerts: run.phoneAlerts,
     phoneSampled: run.phoneSampled,
     eyeAlerts: run.tracking.eyeClosureAlerts,
+    desktopSessionId: run.desktopSessionId,
+    eyesClosedMs: run.eyesClosedMs,
+    distractedMs: run.distractedMs,
+    phoneVisibleMs: run.phoneVisibleMs,
+    accountId: run.accountId,
+    activity: run.activity.totals(),
   };
 }
 
@@ -121,7 +130,9 @@ function endFocus(reason) {
   camera.pause();
   camera.srcObject = null;
 
+  run.activity.stop();
   const summary = sessionSummary(run);
+  finishedSummary = summary ? { ...summary, finishedAt: Date.now() } : null;
   if (summary) {
     try {
       localStorage.setItem(RECORD_KEY, JSON.stringify(summary));
@@ -149,13 +160,15 @@ function scheduleFrame(run, delay = FRAME_INTERVAL_MS) {
 
 function renderDetection(run) {
   // Show the highest-priority warning. The others stay active in the tracker.
-  const warning = run.phoneStatus === "detected"
+  ruleEditor.setDetectedSite(run.activity.editorSite(), run.activity.siteDiagnostic());
+
+  const warning = run.activity.siteWarning() ?? (run.phoneStatus === "detected"
     ? "Put your phone down."
     : run.tracking.awayMs >= FACE_GRACE_MS
       ? "Come back to the screen."
       : run.tracking.closedMs >= EYES_CLOSED_MS
         ? "Open your eyes."
-        : null;
+        : run.activity.warning());
 
   let text = "Stay focused";
   if (run.phoneStatus === "loading") text = "Loading phone detection…";
@@ -220,12 +233,29 @@ function receiveVision(run, data) {
 
   run.lastProgressAt = performance.now();
   run.waitingForFrames = false;
-  run.startedAt ??= run.frameTimestamp;
-  run.tracking = advanceTracking(run.tracking, run.frameTimestamp, data.boxes.length, data.eyes);
+  if (run.startedAt === null) {
+    run.startedAt = run.frameTimestamp;
+    run.activity.start();
+  }
+  const previous = run.tracking;
+  const delta = previous.lastSample === null ? 0 : run.frameTimestamp - previous.lastSample;
+  // Attribute each observed interval to the preceding sample. Count overlapping distractions once.
+  if (delta > 0 && delta <= MAX_SAMPLE_GAP_MS) {
+    const eyesClosed = previous.eyes === "closed";
+    const phoneVisible = run.phoneStatus === "detected";
+    if (eyesClosed) run.eyesClosedMs += delta;
+    if (phoneVisible) run.phoneVisibleMs += delta;
+    if (previous.absentSince !== null || eyesClosed || phoneVisible) run.distractedMs += delta;
+  }
+  run.tracking = advanceTracking(previous, run.frameTimestamp, data.boxes.length, data.eyes);
 
   const phoneStatus = data.phone?.status ?? "loading";
   if (phoneStatus === "clear" || phoneStatus === "detected") run.phoneSampled = true;
-  if (phoneStatus === "detected" && run.phoneStatus !== "detected") run.phoneAlerts += 1;
+  if (phoneStatus === "clear") run.phoneLatched = false;
+  if (phoneStatus === "detected" && !run.phoneLatched) {
+    run.phoneAlerts += 1;
+    run.phoneLatched = true;
+  }
   run.phoneStatus = phoneStatus;
 
   renderDetection(run);
@@ -239,7 +269,7 @@ function cameraError(error) {
   return "Could not start the camera. Try Start.";
 }
 
-async function startFocus() {
+async function startFocus(accountId = null) {
   if (session) return;
   if (!navigator.mediaDevices?.getUserMedia) {
     render({ text: "Camera needs the LOCKIN desktop window." });
@@ -257,7 +287,18 @@ async function startFocus() {
     frameTimestamp: 0,
     startedAt: null,
   };
+  finishedSummary = null;
+  run.eyesClosedMs = 0;
+  run.distractedMs = 0;
+  run.phoneVisibleMs = 0;
+  run.accountId = accountId;
+  run.phoneLatched = false;
+  run.desktopSessionId = newDesktopSessionId();
+  run.activity = createActivity(invoke, rules, () => {
+    if (session === run && (!run.waitingForFrames || run.activity.siteWarning())) renderDetection(run);
+  }, run.desktopSessionId);
   session = run;
+  linkButton.hidden = true;
   render({ text: "Opening camera…", active: true });
 
   try {
@@ -293,7 +334,7 @@ async function startFocus() {
 }
 
 document.getElementById("drag-handle").addEventListener("mousedown", (event) => {
-  if (event.button !== 0) return;
+  if (event.button !== 0 || root.dataset.editor === "open") return;
   event.preventDefault();
   shape.beginDrag();
   invoke("drag_widget").then(watchDock).catch((error) => {
@@ -303,29 +344,82 @@ document.getElementById("drag-handle").addEventListener("mousedown", (event) => 
 });
 
 startButton.addEventListener("click", () => void startFocus());
-stopButton.addEventListener("click", () => endFocus());
+const linkButton = document.getElementById("focus-link");
+let pendingLaunchAccount = null;
 
-const closeButton = document.getElementById("close");
-closeButton.addEventListener("click", async () => {
+async function websiteLaunch() {
+  const [launch, accountId] = await invoke("take_desktop_launch");
+  if (launch === 2) {
+    linkButton.hidden = true;
+    shape.reveal();
+    pendingLaunchAccount = null;
+    await startFocus(accountId);
+  } else if (launch === 1 && !session && startButton.disabled === false) {
+    pendingLaunchAccount = accountId;
+    linkButton.hidden = false;
+    shape.reveal();
+    render({ text: "Link this browser to start." });
+    startButton.hidden = true;
+  }
+}
+
+linkButton.addEventListener("click", async () => {
+  linkButton.disabled = true;
+  try {
+    const accountId = pendingLaunchAccount;
+    await invoke("pair_desktop_browser");
+    pendingLaunchAccount = null;
+    linkButton.hidden = true;
+    await startFocus(accountId);
+  } catch (error) {
+    console.error("Could not link the browser:", error);
+    render({ text: "Could not link the browser." });
+    startButton.hidden = true;
+  } finally {
+    linkButton.disabled = false;
+  }
+});
+
+async function finishAndReturn() {
   if (closeButton.disabled) return;
   closeButton.disabled = true;
-  widget.inert = true;
+  startButton.disabled = true;
+  stopButton.disabled = true;
+  linkButton.hidden = true;
   endFocus();
 
   try {
-    await invoke("return_to_website");
-  } catch (error) {
-    console.error("Could not open LOCKIN:", error);
-  }
-
-  try {
+    const recap = finishedSummary && encodeRecap({
+      id: finishedSummary.desktopSessionId,
+      finishedAt: finishedSummary.finishedAt,
+      accountId: finishedSummary.accountId,
+      elapsedMs: Math.round(finishedSummary.elapsedMs),
+      distractedMs: Math.round(finishedSummary.distractedMs),
+      phoneVisibleMs: finishedSummary.phoneSampled ? Math.round(finishedSummary.phoneVisibleMs) : null,
+      awayMs: Math.round(finishedSummary.awayMs),
+      eyesClosedMs: Math.round(finishedSummary.eyesClosedMs),
+      phoneCount: finishedSummary.phoneSampled ? finishedSummary.phoneAlerts : null,
+      activity: finishedSummary.activity,
+    });
+    await invoke("finish_desktop_session", { recap: recap ?? null });
     await invoke("close_widget");
   } catch (error) {
-    console.error("Could not close LOCKIN Desktop:", error);
-    widget.inert = false;
+    console.error("Could not finish the desktop session:", error);
+    render({ text: "Could not open dashboard. Try × again.", summary: finishedSummary });
     closeButton.disabled = false;
+    startButton.disabled = false;
+    stopButton.disabled = false;
   }
-});
+}
+
+const closeButton = document.getElementById("close");
+stopButton.addEventListener("click", () => void finishAndReturn());
+closeButton.addEventListener("click", () => void finishAndReturn());
+
+window.__TAURI__.event.listen("lockin-desktop-launch", () => void websiteLaunch().catch(console.error))
+  .then(() => websiteLaunch())
+  .catch(console.error);
+
 window.addEventListener("pagehide", () => endFocus());
 
 const previous = loadSummary();

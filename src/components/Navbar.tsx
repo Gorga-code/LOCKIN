@@ -12,19 +12,19 @@ interface NavbarProps {
 
 export function Navbar({ userEmail }: NavbarProps) {
   const t = useTranslations("nav");
-  const commonT = useTranslations("common");
+  const site = useTranslations("site");
   const pathname = usePathname();
 
   const links = [
-    { href: "/dashboard", label: t("dashboard"), protected: true },
-    { href: "/session/new", label: t("newSession"), protected: true },
-    { href: "/history", label: t("history"), protected: true },
-    { href: "/coach", label: t("coach"), badge: commonT("comingSoon"), protected: false },
-  ];
+  { href: "/dashboard", label: t("dashboard") },
+  { href: "/session/new", label: site("start") },
+  { href: "/history", label: t("history") },
+  { href: "/team", label: site("teams") },
+];
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-zinc-200/80 bg-white/80 backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/80">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="lockin-site-header fixed inset-x-0 top-3 z-40 mx-auto  w-[calc(100%_-_1.5rem)] max-w-5xl shrink-0 rounded-3xl sm:top-4 sm:w-[calc(100%_-_2rem)] bg-black">
+      <div className="flex min-h-16 flex-wrap items-center justify-between gap-x-3 gap-y-2 px-3 py-2 sm:px-6 lg:px-8">
         {/* Brand */}
         <div className="flex items-center gap-8">
           <Link href="/" className="group flex items-center gap-2.5">
@@ -53,6 +53,7 @@ export function Navbar({ userEmail }: NavbarProps) {
               return (
                 <Link
                   key={link.href}
+                  aria-current={isActive ? "page" : undefined}
                   href={link.href}
                   className={`relative flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
                     isActive
@@ -61,11 +62,7 @@ export function Navbar({ userEmail }: NavbarProps) {
                   }`}
                 >
                   {link.label}
-                  {link.badge && (
-                    <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 dark:bg-amber-950/80 dark:text-amber-300">
-                      {link.badge}
-                    </span>
-                  )}
+                  
                 </Link>
               );
             })}
