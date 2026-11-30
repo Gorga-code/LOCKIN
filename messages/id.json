@@ -119,7 +119,7 @@
     },
     "extension": {
       "title": "Ekstensi Chrome",
-      "description": "Pilih tab yang ingin kamu tutup sebelum memulai sesi.",
+      "description": "Pilih tab yang ingin kamu kunci. Tab tetap terbuka tetapi langsung mengembalikanmu ke LOCKIN sampai sesi solo berakhir.",
       "install": "Pasang ekstensi",
       "installSteps": "Buka <code>chrome://extensions</code>, aktifkan Mode developer, pilih Load unpacked, lalu pilih folder <code>extension</code> di proyek ini.",
       "connect": "Hubungkan ekstensi",
@@ -129,11 +129,13 @@
       "untitled": "Tab tanpa judul",
       "working": "Menunggu Chrome…",
       "unavailable": "Ekstensi belum terhubung. Muat ekstensi di Chrome dan buka LOCKIN di port 3000, lalu coba lagi.",
-      "close": "Tutup pilihan ({count})",
-      "confirm": "Tutup {count} tab Chrome yang dipilih?",
-      "closed": "{count} tab ditutup.",
-      "partial": "{closed} tab ditutup dan {skipped} tab dilewati. Muat ulang daftar untuk memeriksa tab.",
-      "closeError": "Status penutupan tab belum bisa dipastikan. Muat ulang daftar tab untuk mencoba lagi."
+      "lock": "Kunci pilihan ({count})",
+      "lockedTag": "Terkunci",
+      "lockedBadge": "{count} terkunci",
+      "confirm": "Kunci {count} tab Chrome yang dipilih sampai sesi solo berakhir?",
+      "locked": "{count} tab dikunci sampai sesi solo berakhir.",
+      "partial": "{locked} tab dikunci dan {skipped} tab dilewati. Muat ulang daftar untuk memeriksa tab.",
+      "lockError": "Status penguncian tab belum bisa dipastikan. Muat ulang daftar tab untuk mencoba lagi."
     },
     "modes": {
       "title": "Mau belajar dengan cara apa?",
@@ -155,6 +157,7 @@
       "resume": "Lanjutkan",
       "stop": "Berhenti",
       "stopConfirm": "Akhiri sesi ini? Timer akan berhenti.",
+      "lockedTabs": "{count} tab Chrome dikunci sampai sesi ini berakhir",
       "tasks": {
         "title": "Tugas",
         "inputLabel": "Tugas baru",
@@ -178,29 +181,35 @@
         "monitoringLocal": "Perkiraan kamera hanya ditampilkan untuk sesi ini."
       },
       "detection": {
-        "off": "Deteksi wajah mati",
-        "paused": "Deteksi dijeda",
-        "hidden": "Deteksi dijeda saat tab tidak terlihat",
-        "loading": "Memuat detektor wajah dan mata…",
-        "checking": "Menunggu gambar kamera…",
-        "present": "Wajah terdeteksi ({count})",
-        "waiting": "Wajah tidak terdeteksi selama {seconds} detik",
-        "absent": "Wajah tidak terdeteksi selama {seconds} detik",
-        "error": "Deteksi wajah tidak tersedia",
-        "retry": "Coba deteksi lagi",
-        "awayNow": "Sedang di luar tampilan kamera",
-        "awayTotal": "Total sesi: {duration}",
-        "eyes": {
-          "open": "Mata terlihat terbuka",
-          "closed": "Mata terlihat tertutup",
-          "unknown": "Mata belum dapat dinilai"
+        "phone": {
+          "loading": "Memuat deteksi HPâ€¦",
+          "clear": "HP tidak terdeteksi",
+          "detected": "HP terdeteksi di kamera",
+          "error": "Deteksi HP tidak tersedia"
         },
-        "eyeAlerts": "{count} pengingat mata tertutup",
-        "reminder": "Wajahmu di luar tampilan kamera. Kalau sedang istirahat, jeda sesinya dulu.",
-        "eyesReminder": "Mata terlihat tertutup selama setidaknya {seconds} detik. Buka mata atau jeda sesi untuk beristirahat.",
-        "errorHelp": "Detektor lokal gagal dimuat. Coba lagi, atau lanjutkan dengan pratinjau kamera saja.",
-        "disclaimer": "Perkiraan dari wajah dan kelopak mata yang terlihat. Ini tidak memastikan tidur atau perhatian."
-      }
+          "off": "Deteksi wajah mati",
+          "paused": "Deteksi dijeda",
+          "hidden": "Deteksi dijeda saat tab tidak terlihat",
+          "loading": "Memuat detektor wajah dan mata…",
+          "checking": "Menunggu gambar kamera…",
+          "present": "Wajah terdeteksi ({count})",
+          "waiting": "Wajah tidak terdeteksi selama {seconds} detik",
+          "absent": "Wajah tidak terdeteksi selama {seconds} detik",
+          "error": "Deteksi wajah tidak tersedia",
+          "retry": "Coba deteksi lagi",
+          "awayNow": "Sedang di luar tampilan kamera",
+          "awayTotal": "Total sesi: {duration}",
+          "eyes": {
+            "open": "Mata terlihat terbuka",
+            "closed": "Mata terlihat tertutup",
+            "unknown": "Mata belum dapat dinilai"
+          },
+          "eyeAlerts": "{count} pengingat mata tertutup",
+          "reminder": "Wajahmu di luar tampilan kamera. Kalau sedang istirahat, jeda sesinya dulu.",
+          "eyesReminder": "Mata terlihat tertutup selama setidaknya {seconds} detik. Buka mata atau jeda sesi untuk beristirahat.",
+          "errorHelp": "Detektor lokal gagal dimuat. Coba lagi, atau lanjutkan dengan pratinjau kamera saja.",
+          "disclaimer": "Perkiraan dari wajah dan kelopak mata yang terlihat. Ini tidak memastikan tidur atau perhatian."
+        }
     }
   },
   "coach": {
