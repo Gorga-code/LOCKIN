@@ -2152,6 +2152,9 @@ dependencies = [
  "tauri-plugin-deep-link",
  "tauri-plugin-opener",
  "tauri-plugin-single-instance",
+ "url",
+ "uuid",
+ "windows",
  "windows-sys 0.61.2",
 ]
 

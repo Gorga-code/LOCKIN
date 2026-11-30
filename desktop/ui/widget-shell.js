@@ -7,6 +7,7 @@ export function connectWidgetShell(widget, invoke, listen) {
   let edge = "right";
   let hovering = false;
   let keyboard = false;
+  let editing = false;
   let opened = false;
   let dragging = false;
   let warning = "";
@@ -19,7 +20,7 @@ export function connectWidgetShell(widget, invoke, listen) {
 
   function updateView() {
     if (dragging) return;
-    const next = edge === "free" || hovering || keyboard || opened
+    const next = edge === "free" || hovering || keyboard || opened || editing
       ? "controls"
       : warningVisible ? "warning" : "blob";
     if (root.dataset.view === next) return;
@@ -149,5 +150,9 @@ export function connectWidgetShell(widget, invoke, listen) {
       updateView();
     },
     reveal,
+    setEditing(value) {
+      editing = value;
+      updateView();
+    },
   };
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -11,32 +12,37 @@ interface NavbarProps {
 
 export function Navbar({ userEmail }: NavbarProps) {
   const t = useTranslations("nav");
-  const commonT = useTranslations("common");
+  const site = useTranslations("site");
   const pathname = usePathname();
 
   const links = [
-    { href: "/dashboard", label: t("dashboard"), protected: true },
-    { href: "/session/new", label: t("newSession"), protected: true },
-    { href: "/history", label: t("history"), protected: true },
-    { href: "/coach", label: t("coach"), badge: commonT("comingSoon"), protected: false },
-  ];
+  { href: "/dashboard", label: t("dashboard") },
+  { href: "/session/new", label: site("start") },
+  { href: "/history", label: t("history") },
+  { href: "/team", label: site("teams") },
+];
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-zinc-200/80 bg-white/80 backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/80">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="lockin-site-header fixed inset-x-0 top-3 z-40 mx-auto  w-[calc(100%_-_1.5rem)] max-w-5xl shrink-0 rounded-3xl sm:top-4 sm:w-[calc(100%_-_2rem)] bg-black">
+      <div className="flex min-h-16 flex-wrap items-center justify-between gap-x-3 gap-y-2 px-3 py-2 sm:px-6 lg:px-8">
         {/* Brand */}
         <div className="flex items-center gap-8">
-          <Link href="/" className="group flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-900 text-white font-bold tracking-wider shadow-sm transition-transform group-hover:scale-105 dark:bg-white dark:text-zinc-950">
-              L
-            </div>
-            <div className="flex flex-col">
-              <span className="font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 text-base leading-tight">
-                LOCKIN
-              </span>
-              <span className="text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
-                FOCUS & PRIVACY
-              </span>
+          <Link href="/" className="flex shrink-0 items-center gap-2">
+            <Image
+              src="/Logo.png"
+              alt=""
+              width={40}
+              height={40}
+              className="h-10 w-10 shrink-0 object-contain"
+            />
+            <div className="relative h-10 w-24 overflow-hidden sm:w-36">
+              <Image
+                src="/CompanyName.png"
+                alt="LOCKIN"
+                fill
+                sizes="(min-width: 640px) 144px, 96px"
+                className="object-cover"
+              />
             </div>
           </Link>
 
@@ -47,6 +53,7 @@ export function Navbar({ userEmail }: NavbarProps) {
               return (
                 <Link
                   key={link.href}
+                  aria-current={isActive ? "page" : undefined}
                   href={link.href}
                   className={`relative flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
                     isActive
@@ -55,11 +62,7 @@ export function Navbar({ userEmail }: NavbarProps) {
                   }`}
                 >
                   {link.label}
-                  {link.badge && (
-                    <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 dark:bg-amber-950/80 dark:text-amber-300">
-                      {link.badge}
-                    </span>
-                  )}
+                  
                 </Link>
               );
             })}

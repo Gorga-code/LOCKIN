@@ -6,12 +6,13 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createClient } from "@/lib/supabase/client";
 import { publicEnv } from "@/lib/env";
+import { authReturnPath } from "@/lib/authReturnPath";
 
 export default function LoginPage() {
   const t = useTranslations("auth");
   const router = useRouter();
   const searchParams = useSearchParams();
-  const next = searchParams.get("next") ?? "/dashboard";
+  const next = authReturnPath(searchParams.get("next"));
   const errCode = searchParams.get("error");
   const registered = searchParams.get("registered") === "1";
 
@@ -55,7 +56,9 @@ export default function LoginPage() {
         return;
       }
 
-      router.push(next);
+      const hash = next === "/history" && /^#lockin-recap=[a-zA-Z0-9_-]{1,1600}$/.test(location.hash)
+        ? location.hash : "";
+      router.push(next + hash);
       router.refresh();
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : t("errors.generic");

@@ -1,0 +1,423 @@
+html:has(.lockin-site) {
+  scroll-behavior: smooth;
+}
+
+body.lockin-site {
+  --site-cream: #eee2dc;
+  --site-peach: #edc7b7;
+  --site-mauve: #bab2b5;
+  --site-navy: #123c69;
+  --site-berry: #ac3b61;
+  --site-ground: var(--site-cream);
+  --site-ink: var(--site-navy);
+  --site-panel: var(--site-peach);
+  --site-muted-panel: var(--site-mauve);
+
+  --color-zinc-50: #fffaf7;
+  --color-zinc-100: var(--site-cream);
+  --color-zinc-200: var(--site-peach);
+  --color-zinc-300: var(--site-mauve);
+  --color-zinc-400: #665862;
+  --color-zinc-500: #584b56;
+  --color-zinc-600: #4e4452;
+  --color-zinc-700: #3d3446;
+  --color-zinc-800: #253552;
+  --color-zinc-850: #1b2e47;
+  --color-zinc-900: var(--site-navy);
+  --color-zinc-950: #102538;
+
+  --color-blue-50: #fffaf7;
+  --color-blue-100: var(--site-cream);
+  --color-blue-400: #638db5;
+  --color-blue-500: #315e87;
+  --color-blue-600: var(--site-navy);
+  --color-blue-700: #103254;
+  --color-blue-950: #102538;
+  --color-emerald-50: #fffaf7;
+  --color-emerald-100: var(--site-cream);
+  --color-emerald-200: var(--site-peach);
+  --color-emerald-300: #b4cce0;
+  --color-emerald-400: #8eb2d1;
+  --color-emerald-500: #315e87;
+  --color-emerald-600: var(--site-navy);
+  --color-emerald-700: #103254;
+  --color-emerald-800: #102538;
+  --color-emerald-900: #1b3450;
+  --color-emerald-950: #102538;
+  --color-indigo-50: #fffaf7;
+  --color-indigo-400: #dc9aaf;
+  --color-indigo-500: var(--site-berry);
+  --color-indigo-600: #90314f;
+  --color-indigo-700: #792643;
+
+  background-color: var(--site-ground);
+  color: var(--site-ink);
+  font-family: var(--font-geist-sans, Arial), sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  body.lockin-site {
+    --site-ground: #102538;
+    --site-ink: var(--site-cream);
+    --site-panel: var(--site-navy);
+    --site-muted-panel: #273a54;
+    --color-zinc-200: #edc7b7;
+    --color-zinc-300: #d6c9c9;
+    --color-zinc-400: var(--site-mauve);
+    --color-zinc-500: #a79ca8;
+    --color-zinc-700: #46546c;
+    --color-zinc-800: #304661;
+    --color-zinc-850: #263c58;
+    --color-zinc-900: #1b3450;
+  }
+}
+
+.lockin-site :where(header, footer, main :is(section, article, aside, div, input, button, select, textarea, a):not(.animate-spin), header *, footer *) {
+  border-color: transparent;
+}
+
+.lockin-site :where(a, button, summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--site-berry);
+  outline-offset: 3px;
+}
+
+.lockin-page:not(:has(.lockin-dashboard, #dashboard-options)) {
+  padding-top: 6rem;
+}
+
+.lockin-site-header {
+  position: fixed;
+  z-index: 40;
+  top: 0.875rem;
+  inset-inline: 0;
+  width: min(71rem, calc(100% - 1.5rem));
+  margin: 0 auto;
+  border: 0;
+  border-radius: 1.45rem;
+  translate: none;
+  transform: none;
+  background: var(--site-navy);
+  color: var(--site-cream);
+  box-shadow: 0 0.65rem 2rem rgb(18 60 105 / 12%);
+}
+
+.lockin-site-header > div {
+  height: auto;
+  min-height: 3.6rem;
+  gap: 0.65rem;
+  padding-block: 0.55rem;
+}
+
+.lockin-site-header > div > div:first-child {
+  gap: clamp(0.75rem, 2vw, 1.65rem);
+}
+
+.lockin-site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.lockin-site-header :where(a, button, summary):focus-visible {
+  outline-color: var(--site-peach);
+}
+
+.lockin-site-header nav :where(a, summary),
+.lockin-site-header a[href="/"] span,
+.lockin-site-header :is(a[href="/login"], form button) {
+  color: var(--site-cream);
+}
+
+.lockin-site-header nav :is(a, summary):is(:hover, :focus-visible, [aria-current="page"]),
+.lockin-about[open] summary {
+  background: rgb(238 226 220 / 16%);
+  color: #fffaf7;
+}
+
+.lockin-site-header a[href="/signup"],
+.lockin-site-header button[aria-pressed="true"] {
+  background: var(--site-cream);
+  color: var(--site-navy);
+}
+
+.lockin-site-header button[aria-pressed="false"],
+.lockin-site-header > div > div:last-child span {
+  color: var(--site-cream);
+}
+
+.lockin-about {
+  position: relative;
+}
+
+.lockin-about summary {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+
+.lockin-about summary::-webkit-details-marker {
+  display: none;
+}
+
+.lockin-about-panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  min-width: 9.5rem;
+  padding: 0.45rem;
+  border-radius: 0.9rem;
+  background: var(--site-navy);
+  box-shadow: 0 0.65rem 1.4rem rgb(16 37 56 / 22%);
+}
+
+.lockin-about-panel a {
+  display: block;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.lockin-site-footer {
+  padding: 2.25rem 1.25rem 1.75rem;
+  background: #fff;
+  color: var(--site-navy);
+  text-align: center;
+}
+
+.lockin-site-footer h2 {
+  margin: 0 0 0.95rem;
+  font-size: 0.95rem;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+
+.lockin-site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem clamp(1rem, 3vw, 2.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lockin-site-footer a:hover {
+  color: var(--site-berry);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.lockin-back-top {
+  display: inline-block;
+  margin-top: 1.35rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.lockin-site-page {
+  width: min(100% - 2rem, 71rem);
+  margin-inline: auto;
+  padding-block: clamp(2rem, 5vw, 4rem) 4rem;
+}
+
+.lockin-site-page > h1 {
+  margin: 0 0 1.75rem;
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  font-weight: 850;
+  letter-spacing: -0.065em;
+  line-height: 1;
+}
+
+.lockin-team-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.lockin-team-card {
+  display: grid;
+  grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  width: min(100%, 51rem);
+  padding: clamp(1.1rem, 2.7vw, 2rem);
+  border-radius: 1.4rem;
+  background: var(--site-panel);
+}
+
+.lockin-team-card:nth-child(2) {
+  justify-self: end;
+  background: var(--site-muted-panel);
+}
+
+.lockin-team-photo {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 0.7rem;
+  background: var(--site-navy);
+  color: var(--site-cream);
+  font-size: 2rem;
+  font-weight: 750;
+}
+
+.lockin-team-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lockin-team-name {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+}
+
+.lockin-team-name h2 {
+  font-size: clamp(1.45rem, 3vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.lockin-team-name p {
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.lockin-team-experience {
+  margin-block: 0.8rem 1rem;
+  padding-inline-start: 1.15rem;
+  list-style: disc;
+}
+
+.lockin-team-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.lockin-team-social :is(a, button) {
+  padding: 0.5rem 0.85rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--site-cream);
+  color: var(--site-navy);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.lockin-team-social a:hover {
+  background: #fff;
+}
+
+.lockin-team-social button:disabled {
+  opacity: 0.65;
+}
+
+.lockin-settings-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  width: min(100%, 34rem);
+  padding: 1.35rem;
+  border-radius: 1.2rem;
+  background: var(--site-panel);
+}
+
+.lockin-settings-panel h2 {
+  font-size: 1.2rem;
+  font-weight: 750;
+}
+
+@media (max-width: 52rem) {
+  .lockin-site-header > div {
+    flex-wrap: wrap;
+  }
+
+  .lockin-site-header > div > div:first-child {
+    display: contents;
+  }
+
+  .lockin-site-header nav {
+    order: 2;
+    width: 100%;
+    gap: 0.2rem;
+  }
+
+  .lockin-site-header nav :is(a, summary) {
+    padding-inline: 0.55rem;
+  }
+
+  .lockin-page:not(:has(.lockin-dashboard, #dashboard-options)) {
+    padding-top: 9.5rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .lockin-site-header > div {
+    padding-inline: 0.6rem;
+    column-gap: 0.35rem;
+  }
+
+  .lockin-site-header > div > div:last-child {
+    gap: 0.25rem;
+  }
+
+  .lockin-site-header :is(a[href="/login"], a[href="/signup"], form button) {
+    padding-inline: 0.5rem;
+  }
+
+  .lockin-site-header a[href="/"] span + span {
+    display: none;
+  }
+
+  .lockin-team-card {
+    grid-template-columns: minmax(5.5rem, 0.55fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.lockin-site) {
+    scroll-behavior: auto;
+  }
+}
+
+.lockin-scroll-frames.lockin-artwork {
+  --frame-transition: 220ms ease-in-out;
+  background: none;
+  border-radius: 0;
+  pointer-events: none;
+}
+
+.lockin-scroll-frames.lockin-artwork::before {
+  content: none;
+}
+
+.lockin-scroll-frame {
+  object-fit: contain;
+  object-position: center bottom;
+  opacity: 0;
+  transform: translateY(0.4rem);
+  transition: opacity var(--frame-transition), transform var(--frame-transition);
+}
+
+.lockin-scroll-frames[data-frame="intro"] [data-pose="intro"],
+.lockin-scroll-frames[data-frame="options"] [data-pose="options"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lockin-scroll-frames.lockin-artwork {
+    --frame-transition: 0ms;
+  }
+}

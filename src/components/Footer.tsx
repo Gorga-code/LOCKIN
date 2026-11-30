@@ -1,24 +1,24 @@
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 export function Footer() {
-  const t = useTranslations("landing");
-  const commonT = useTranslations("common");
+  const t = useTranslations("site");
 
   return (
-    <footer className="w-full border-t border-zinc-200/80 bg-zinc-50/50 py-8 text-xs text-zinc-500 dark:border-zinc-800/80 dark:bg-zinc-950 dark:text-zinc-400">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center gap-1 sm:items-start">
-          <p className="font-semibold text-zinc-800 dark:text-zinc-200">
-            {commonT("appName")} — Focus & Accountability
-          </p>
-          <p className="max-w-md text-center text-[11px] text-zinc-500 sm:text-left dark:text-zinc-400">
-            {t("disclaimer")}
-          </p>
-        </div>
-        <div className="text-[11px] text-zinc-400 dark:text-zinc-500">
-          Privacy-by-design: 100% On-device local computer vision.
-        </div>
-      </div>
+    <footer className="lockin-site-footer">
+      <nav aria-label={t("whereTo")}>
+        <h2>{t("whereTo")}</h2>
+        <ul>
+          <li><Link href="/session/new">{t("newSession")}</Link></li>
+          <li><Link href="/settings">{t("settings")}</Link></li>
+          <li><a href="#lockin-top">{t("home")}</a></li>
+          <li><Link href="/login">{t("signIn")}</Link></li>
+          <li><Link href="/team">{t("team")}</Link></li>
+        </ul>
+      </nav>
+      <a className="lockin-back-top" href="#lockin-top">{t("backToTop")}</a>
     </footer>
   );
 }
+
+export default Footer;

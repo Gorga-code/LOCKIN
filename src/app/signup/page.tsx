@@ -45,6 +45,11 @@ export default function SignUpPage() {
         return;
       }
 
+      if (!data.session) {
+        setInfoMsg(t("checkEmail"));
+        return;
+      }
+
       if (data.session) {
         const { error: signOutError } = await supabase.auth.signOut();
         if (signOutError) {

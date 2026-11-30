@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod widget_shell;
+mod native_session;
 
 use tauri::{window::Monitor, Manager, PhysicalPosition, PhysicalSize, WebviewWindow};
 
@@ -312,6 +313,7 @@ fn main() {
         .plugin(tauri_plugin_deep_link::init())
         .plugin(tauri_plugin_opener::init())
         .setup(|app| {
+            native_session::install(app.handle());
             let window = app.get_webview_window("main").expect("main window in Tauri config");
             if let Some(monitor) = window.current_monitor()? {
                 let bounds = ScreenBounds::new(&monitor, window.outer_size()?, window.scale_factor()?);
@@ -324,6 +326,14 @@ fn main() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            native_session::take_desktop_launch,
+            native_session::pair_desktop_browser,
+            native_session::finish_desktop_session,
+            native_session::desktop_foreground,
+            native_session::set_desktop_site_session,
+            native_session::close_desktop_site,
+            native_session::desktop_running_apps,
+            native_session::resize_desktop_editor,
             drag_widget, close_widget, dock_status,
             widget_shell::sample_widget_pointer,
             widget_shell::opened_from_site,

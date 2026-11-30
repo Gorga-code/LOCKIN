@@ -1,0 +1,344 @@
+.lockin-dashboard {
+  --cream: #eee2dc;
+  --peach: #edc7b7;
+  --mauve: #bab2b5;
+  --navy: #123c69;
+  --berry: #ac3b61;
+
+  flex: 1;
+  width: 100%;
+  background: var(--cream);
+  color: var(--navy);
+}
+
+.lockin-layout {
+  width: min(100%, 91rem);
+  margin-inline: auto;
+  padding-inline: clamp(1.5rem, 6vw, 6rem);
+}
+
+.lockin-hero {
+  display: grid;
+  align-content: center;
+  gap: 1.65rem;
+  min-height: 100svh;
+  padding-block: 8rem 3rem;
+}
+
+.lockin-headline {
+  margin: 0;
+  font-size: clamp(3rem, 10vw, 6.5rem);
+  font-weight: 900;
+  line-height: 0.94;
+  letter-spacing: -0.075em;
+}
+
+.lockin-headline span {
+  display: block;
+}
+
+.lockin-headline span:last-child {
+  color: var(--berry);
+}
+
+.lockin-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  gap: 0.7rem;
+  color: var(--navy);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.lockin-scroll-cue:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.lockin-options {
+  display: grid;
+  align-content: center;
+  gap: 1.5rem;
+  min-height: 100svh;
+  padding-block: 8rem 3rem;
+}
+
+.lockin-cards {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+}
+
+.lockin-card {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding: clamp(1.4rem, 3vw, 2.4rem);
+  border-radius: 1.6rem;
+  background: var(--peach);
+}
+
+.lockin-card + .lockin-card {
+  background: var(--mauve);
+}
+
+.lockin-card h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.lockin-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 1.25rem;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--cream);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 180ms ease;
+}
+
+.lockin-button:hover {
+  background: #0b2a4b;
+}
+
+.lockin-button:focus-visible,
+.lockin-scroll-cue:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 4px;
+}
+
+.lockin-desktop-artwork {
+  display: none;
+}
+
+.lockin-artwork {
+  --motion: 650ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: min(100%, 34rem);
+  aspect-ratio: 1;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 27% 27% 26% 26%;
+  background: radial-gradient(ellipse at 30% 14%, #f8dcd0, transparent 63%), var(--peach);
+}
+
+.lockin-artwork::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 14%, #c7748e, transparent 63%), var(--berry);
+  content: "";
+  opacity: 0;
+  transition: opacity var(--motion);
+}
+
+.lockin-orbit {
+  position: absolute;
+  inset: 9%;
+  border: 1px solid rgb(18 60 105 / 26%);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 0.55rem rgb(18 60 105 / 5%),
+    0 0 0 1.1rem rgb(18 60 105 / 3%);
+  transform: scale(1.03);
+  transition:
+    transform var(--motion),
+    border-color var(--motion);
+}
+
+.lockin-dial {
+  position: relative;
+  width: 71%;
+  aspect-ratio: 1;
+  border: 1px solid rgb(238 226 220 / 30%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 18%, #285686, var(--navy) 60%, #0b2343);
+  box-shadow:
+    inset 0 0 0 0.3rem rgb(238 226 220 / 9%),
+    inset 0 -0.55rem 1rem rgb(6 26 48 / 46%),
+    0 1.4rem 2.2rem -0.65rem rgb(40 23 39 / 45%);
+  transform: rotate(-12deg) scale(0.94);
+  transition: transform var(--motion);
+}
+
+.lockin-ticks {
+  position: absolute;
+  inset: 9%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from -1deg, var(--cream) 0deg 2deg, transparent 2deg 15deg);
+  mask-image: radial-gradient(circle closest-side, transparent 93%, black 94%);
+  opacity: 0.66;
+}
+
+.lockin-hand {
+  position: absolute;
+  top: 16%;
+  left: 50%;
+  width: 1.5%;
+  height: 34%;
+  border-radius: 999px;
+  background: var(--peach);
+  transform: translateX(-50%) rotate(-32deg);
+  transform-origin: center bottom;
+  transition:
+    transform var(--motion),
+    background-color var(--motion);
+}
+
+.lockin-mascot {
+  position: absolute;
+  inset: 28%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15%;
+  border-radius: 48% 52% 44% 56% / 54% 50% 50% 46%;
+  background: radial-gradient(circle at 35% 25%, var(--cream), var(--peach) 66%);
+  box-shadow:
+    inset 0 -0.42rem rgb(172 59 97 / 20%),
+    0 0.55rem 0.8rem rgb(6 26 48 / 42%);
+  transform: rotate(12deg);
+  transition:
+    transform var(--motion),
+    box-shadow var(--motion);
+}
+
+.lockin-mascot span {
+  width: 9%;
+  height: 17%;
+  border-radius: 50%;
+  background: var(--navy);
+  transition: transform var(--motion);
+}
+
+.lockin-rail {
+  position: absolute;
+  bottom: 5.5%;
+  width: 16%;
+  height: 1%;
+  border-radius: 999px;
+  background: var(--navy);
+  opacity: 0.42;
+  transform: scaleX(0.62);
+  transition:
+    transform var(--motion),
+    background-color var(--motion),
+    opacity var(--motion);
+}
+
+.lockin-artwork[data-frame="options"]::before {
+  opacity: 1;
+}
+
+.lockin-artwork[data-frame="options"] .lockin-orbit {
+  border-color: rgb(238 226 220 / 52%);
+  transform: scale(0.96);
+}
+
+.lockin-artwork[data-frame="options"] .lockin-dial {
+  transform: rotate(8deg) scale(1.04);
+}
+
+.lockin-artwork[data-frame="options"] .lockin-hand {
+  background: var(--cream);
+  transform: translateX(-50%) rotate(90deg);
+}
+
+.lockin-artwork[data-frame="options"] .lockin-mascot {
+  transform: rotate(-8deg) scale(1.12);
+  box-shadow:
+    inset 0 -0.42rem rgb(172 59 97 / 30%),
+    0 0.55rem 0.85rem rgb(6 26 48 / 54%);
+}
+
+.lockin-artwork[data-frame="options"] .lockin-mascot span {
+  transform: scale(1.12, 1.26);
+}
+
+.lockin-artwork[data-frame="options"] .lockin-rail {
+  background: var(--cream);
+  opacity: 0.75;
+  transform: scaleX(1);
+}
+
+@media (min-width: 54rem) {
+  .lockin-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5.8vw, 6rem);
+  }
+
+  .lockin-hero,
+  .lockin-options {
+    min-height: max(100svh, 34rem);
+  }
+
+  .lockin-hero {
+    position: relative;
+    padding-block: 7rem 5rem;
+  }
+
+  .lockin-headline {
+    font-size: clamp(4rem, 7.3vw, 8rem);
+  }
+
+  .lockin-scroll-cue {
+    position: absolute;
+    bottom: clamp(4.75rem, 10svh, 6rem);
+    left: 0;
+  }
+
+  .lockin-desktop-artwork {
+    display: block;
+    min-width: 0;
+  }
+
+  .lockin-stage {
+    position: sticky;
+    top: 0;
+    display: grid;
+    min-height: max(100svh, 34rem);
+    align-items: center;
+    justify-items: end;
+    padding-block: 7rem 3rem;
+  }
+
+  .lockin-stage .lockin-artwork {
+    width: min(100%, 34rem, max(14rem, calc(100svh - 10rem)));
+  }
+
+  .lockin-options {
+    padding-block: 7rem 3rem;
+  }
+
+  .lockin-cards {
+    max-width: 33rem;
+  }
+
+  .lockin-mobile-artwork {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lockin-artwork {
+    --motion: 0ms;
+  }
+
+  .lockin-button {
+    transition: none;
+  }
+}

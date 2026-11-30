@@ -69,7 +69,7 @@
     "noAccount": "No account yet?",
     "haveAccount": "Already have an account?",
     "registrationSuccess": "Sign up successful. Please sign in to continue.",
-    "checkEmail": "Account created. If email confirmation is enabled, check your inbox to finish signing up.",
+    "checkEmail": "Check your email and confirm your address to finish signing up.",
     "errors": {
       "invalidCredentials": "Incorrect email or password.",
       "weakPassword": "Password must be at least 8 characters.",
@@ -82,7 +82,12 @@
     "title": "Home",
     "greeting": "Hi! Ready to start a session?",
     "startCta": "Start a new session",
-    "historyCta": "View history"
+    "historyCta": "View history",
+    "heroFirstLine": "Ready to",
+    "heroSecondLine": "Lock In?",
+    "scrollHint": "Scroll to continue",
+    "startButton": "Start session",
+    "historyButton": "Open history"
   },
   "session": {
     "title": "Start a new session",
@@ -112,7 +117,7 @@
         "indonesiaEast": "Indonesia — Eastern"
       }
     },
-        "extension": {
+    "extension": {
       "title": "Chrome extension",
       "description": "Choose open tabs to close before you start your session.",
       "install": "Install the extension",
@@ -217,6 +222,8 @@
     "genericBody": "Something didn't work. Please try again."
   },
   "history": {
+    "storageUnavailable": "Account history needs a Supabase connection. Your latest desktop recap is on the dashboard.",
+    "backToDashboard": "Back to dashboard",
     "title": "History",
     "subtitle": "Your finished sessions. Only you can see them.",
     "empty": "No sessions yet. Finish a session and it will show up here.",
@@ -249,5 +256,54 @@
       "notePlaceholder": "How did this session go? What would you change next time?",
       "saveNote": "Save note"
     }
+  },
+  "site": {
+    "about": "About us",
+    "start": "Start",
+    "whereTo": "Where to?",
+    "newSession": "New session",
+    "settings": "Settings",
+    "home": "Home",
+    "signIn": "Sign in",
+    "team": "Team",
+    "teams": "Teams",
+    "backToTop": "Back to top",
+    "language": "Language",
+    "meetTeam": "Meet the team",
+    "member": "Team member {number}",
+    "rolePending": "Role to add",
+    "experiencePending": "Experience to add"
+  },
+  "desktopFocus": {
+    "historyHeading": "Desktop sessions",
+    "historyEmpty": "Finish a desktop session to see it here.",
+    "historyStorage": "Your browser could not save this history. Keep this page open to view the recap.",
+    "historyInvalid": "This desktop recap could not be read.",
+    "historyPrevious": "Previous desktop session",
+    "download": "Download for Windows",
+    "launch": "If the widget doesn’t open, install LOCKIN Desktop and try again.",
+    "linked": "This browser is linked to LOCKIN Desktop.",
+    "recap": "Last desktop session",
+    "away": "Time away",
+    "eyes": "Eyes closed",
+    "phone": "Phone detections",
+    "unavailable": "Unavailable",
+    "activity": "Foreground time",
+    "other": "Other",
+    "overview": "Overall stats",
+    "timeFocused": "Lock-in time without distractions",
+    "timeFocusedHint": "Excludes detected away, eyes-closed, and phone-visible time",
+    "timeTotal": "Total lock-in time",
+    "timeTotalHint": "Includes time with distractions",
+    "topApps": "Top 3 apps and websites",
+    "noUsage": "Foreground usage will appear after a desktop session.",
+    "phoneVisible": "Visible for {time}",
+    "cloudUnavailable": "Account history could not be loaded.",
+    "differentAccount": "Sign in to the account that started this session to sync it.",
+    "syncPending": "Your session is queued. Retry to sync it to your account.",
+    "retrySync": "Retry sync",
+    "saveUnlinked": "Save this desktop session to my account",
+    "legacyTiming": "Older local sessions lack timing details and are excluded from the overview.",
+    "recentOnly": "Showing the latest {count} sessions. Overall stats include all saved desktop sessions."
   }
 }
