@@ -19,6 +19,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/downloads/lockin-desktop-setup.exe",
+        headers: [{ key: "Content-Disposition", value: "attachment; filename=\"lockin-desktop-setup.exe\"" }],
+      },
+      {
         source: "/:path*",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
